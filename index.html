@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💬 Check-in érotique hebdomadaire | Lidy Williams Coaching</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Open+Sans:wght@400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root {
+            --gold: #D4AF37; --gold-light: rgba(212,175,55,0.15); --gold-dark: #B8962E;
+            --red: #E21D1B; --red-dark: #8B0000; --red-light: #C41E3A;
+            --black: #1a1a1a; --white: #ffffff; --cream: #FFF8E7; --light-gray: #f8f8f8;
+            --bg: var(--light-gray); --card-bg: var(--white); --card-border: #eee;
+            --text: var(--black); --text-muted: #888; --input-border: #e0e0e0;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Open Sans',sans-serif; background:var(--bg); color:var(--text); line-height:1.8; transition:background 0.4s,color 0.4s; }
+
+        /* DARK MODE */
+        body.dark-mode { --bg:#121212; --card-bg:#1e1e1e; --card-border:#333; --text:#e0e0e0; --text-muted:#999; --input-border:#444; --cream:#2a1f1f; --light-gray:#1a1a1a; }
+        body.dark-mode .header { background:#0a0a0a; }
+        body.dark-mode .exercise-header { background:linear-gradient(135deg,#8B6914 0%,#6b4f10 100%); color:#f0e0b0; }
+        body.dark-mode textarea, body.dark-mode input[type="text"] { background:#2a2a2a; color:#e0e0e0; border-color:var(--input-border); }
+        body.dark-mode .checkbox-item { background:#2a2a2a; color:#e0e0e0; }
+        body.dark-mode .highlight-box { background:linear-gradient(135deg,#2a1f1f 0%,#1e1e1e 100%); }
+        body.dark-mode .bilan-meteo-card { background:linear-gradient(to right,#1a2230,#2a2010,#1a2a1a); }
+        body.dark-mode .bilan-emotions { background:#2a1f1f; }
+        body.dark-mode .chart-container { background:#1e1e1e; }
+        body.dark-mode .week-btn { background:var(--card-bg); color:var(--text); border-color:var(--gold-dark); }
+        body.dark-mode .week-btn.active { background:var(--gold); color:var(--black); }
+        body.dark-mode .footer { background:linear-gradient(135deg,#3a0a0a 0%,#5a1010 50%,#3a0a0a 100%); }
+        body.dark-mode .modal-content { background:#1e1e1e; color:#e0e0e0; }
+        body.dark-mode .engagement-reminder { background:#2a2510; border-color:#8B6914; }
+
+        .header {
+            background:var(--black); color:var(--white); padding:12px 20px;
+            display:flex; justify-content:space-between; align-items:center; gap:10px;
+            position:fixed; top:0; left:0; right:0; z-index:1000;
+            box-shadow:0 2px 20px rgba(0,0,0,0.3); flex-wrap:wrap;
+        }
+        .logo { flex-shrink:0; }
+        .header-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+        .header-btn {
+            background:transparent; color:var(--white); border:1px solid rgba(255,255,255,0.3);
+            padding:6px 14px; border-radius:20px; cursor:pointer; font-size:0.85rem;
+            font-family:inherit; transition:all 0.3s; white-space:nowrap;
+        }
+        .header-btn:hover { background:rgba(255,255,255,0.1); }
+        .header-btn.gold { background:var(--gold); color:var(--black); border-color:var(--gold); font-weight:600; }
+        .header-btn.gold:hover { background:var(--white); }
+
+        /* BANDEAU 18+ */
+        .age-banner {
+            background:linear-gradient(135deg,#FFD700 0%,#FFA500 100%);
+            color:#8B0000;
+            padding:20px;
+            text-align:center;
+            font-weight:700;
+            font-size:1rem;
+            box-shadow:0 2px 10px rgba(0,0,0,0.2);
+            border-bottom:3px solid #8B0000;
+            margin-bottom:0;
+        }
+        .age-banner strong { font-size:1.1rem; }
+
+        main { margin-top:70px; }
+        .section-inner { max-width:900px; margin:0 auto; padding:40px 30px; }
+
+        .tool-hero {
+            background:linear-gradient(135deg,#8B0000 0%,var(--red) 40%,#C41E3A 100%);
+            color:var(--white); padding:50px 40px; text-align:center; position:relative; overflow:hidden;
+        }
+        .tool-hero::before { content:""; position:absolute; top:-50%; right:-20%; width:400px; height:400px; background:radial-gradient(circle,rgba(212,175,55,0.15) 0%,transparent 70%); border-radius:50%; }
+        .tool-hero::after { content:""; position:absolute; bottom:0; left:0; right:0; height:5px; background:linear-gradient(90deg,var(--gold) 0%,var(--red) 50%,var(--gold) 100%); }
+        .tool-hero h1 { font-family:'Playfair Display',serif; font-size:2.2rem; color:var(--white); margin-bottom:12px; position:relative; z-index:1; }
+        .tool-hero .subtitle { font-family:'Great Vibes',cursive; font-size:1.5rem; color:var(--gold); position:relative; z-index:1; }
+        .tool-hero p.description { max-width:700px; margin:15px auto 0; opacity:0.95; font-size:1.05rem; position:relative; z-index:1; }
+
+        /* CONTROLS BAR */
+        .controls-bar { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:20px; flex-wrap:wrap; }
+        .month-selector { display:flex; align-items:center; gap:8px; }
+        .month-selector select { padding:8px 12px; border:2px solid var(--gold); border-radius:8px; font-family:inherit; font-size:0.9rem; background:var(--card-bg); color:var(--text); cursor:pointer; }
+        .month-selector button { padding:8px 14px; border:2px solid var(--gold); border-radius:8px; background:var(--gold); color:var(--black); font-weight:600; cursor:pointer; font-family:inherit; font-size:0.85rem; }
+
+        /* PARTNER TOGGLE */
+        .partner-toggle { display:flex; background:var(--card-bg); border:2px solid var(--gold); border-radius:25px; overflow:hidden; }
+        .partner-btn {
+            padding:10px 20px; border:none; background:transparent; color:var(--text);
+            font-weight:600; cursor:pointer; font-family:inherit; font-size:0.9rem; transition:all 0.3s;
+        }
+        .partner-btn.active { background:var(--gold); color:var(--black); }
+        .partner-btn:hover:not(.active) { background:var(--gold-light); }
+
+        /* WEEK TABS */
+        .week-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+        .week-btn {
+            padding:10px 18px; border:2px solid var(--gold); border-radius:25px;
+            background:var(--card-bg); color:var(--text); font-weight:600;
+            cursor:pointer; transition:all 0.3s; font-family:inherit; font-size:0.9rem; position:relative;
+        }
+        .week-btn:hover { background:var(--gold-light); }
+        .week-btn.active { background:var(--gold); color:var(--black); box-shadow:0 3px 12px rgba(212,175,55,0.4); }
+        .week-btn.bilan-btn { background:linear-gradient(135deg,var(--gold) 0%,var(--gold-dark) 100%); color:var(--black); border-color:var(--gold-dark); }
+        .week-badge { position:absolute; top:-6px; right:-6px; width:20px; height:20px; border-radius:50%; background:#4CAF50; color:white; font-size:0.65rem; display:flex; align-items:center; justify-content:center; }
+
+        .week-content { display:none; }
+        .week-content.active { display:block; }
+
+        /* QUOTE BOX */
+        .quote-box { background:linear-gradient(135deg,var(--cream) 0%,var(--card-bg) 100%); border-left:4px solid var(--gold); padding:18px 22px; border-radius:0 12px 12px 0; margin-bottom:25px; font-style:italic; color:var(--text-muted); font-size:0.95rem; }
+
+        .exercise-box { background:var(--card-bg); border-radius:16px; margin:20px 0; overflow:hidden; box-shadow:0 5px 25px rgba(0,0,0,0.08); border:1px solid var(--card-border); }
+        .exercise-header { background:linear-gradient(135deg,var(--gold) 0%,var(--gold-dark) 100%); color:var(--black); padding:18px 22px; display:flex; align-items:center; gap:12px; }
+        .exercise-icon { font-size:1.8rem; }
+        .exercise-header h4 { font-family:'Playfair Display',serif; font-size:1.2rem; flex:1; margin:0; }
+        .exercise-content { padding:25px; }
+
+        .engagement-reminder { background:linear-gradient(135deg,#FFF8E7 0%,#fff 100%); border:2px solid var(--gold); padding:18px; border-radius:12px; margin-bottom:20px; }
+        .engagement-reminder .label { font-size:0.8rem; color:var(--gold-dark); font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+        .engagement-reminder .text { font-style:italic; color:#555; }
+
+        .form-group { margin-bottom:22px; }
+        .form-group label { display:block; font-weight:600; margin-bottom:8px; color:var(--text); font-size:0.95rem; }
+        textarea, input[type="text"] {
+            width:100%; padding:12px; border:2px solid var(--input-border); border-radius:10px;
+            font-family:inherit; font-size:1rem; transition:all 0.3s; resize:vertical;
+            background:var(--card-bg); color:var(--text);
+        }
+        textarea { min-height:90px; }
+        input[type="date"] {
+            width:100%; padding:12px; border:2px solid var(--input-border); border-radius:10px;
+            font-family:inherit; font-size:1rem; transition:all 0.3s;
+            background:var(--card-bg); color:var(--text); cursor:pointer;
+        }
+        input[type="date"]:focus { border-color:var(--gold); outline:none; box-shadow:0 0 0 4px var(--gold-light); }
+        textarea:focus, input[type="text"]:focus { border-color:var(--gold); outline:none; box-shadow:0 0 0 4px var(--gold-light); }
+
+        .slider-container { margin:12px 0; }
+        .slider-labels { display:flex; justify-content:space-between; font-size:0.85rem; color:var(--text-muted); margin-bottom:6px; }
+        input[type="range"] { width:100%; height:8px; -webkit-appearance:none; appearance:none; border-radius:4px; outline:none; }
+        .slider-meteo { background:linear-gradient(to right,#b0bec5,#ffeb3b,#ff9800,#e91e63); }
+        .slider-desir { background:linear-gradient(to right,#b0bec5,#ffcdd2,#e91e63,#d50000); }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:26px; height:26px; background:var(--gold); border-radius:50%; cursor:pointer; box-shadow:0 2px 8px rgba(212,175,55,0.4); border:3px solid white; }
+        input[type="range"]::-moz-range-thumb { width:26px; height:26px; background:var(--gold); border-radius:50%; cursor:pointer; box-shadow:0 2px 8px rgba(212,175,55,0.4); border:3px solid white; }
+        .slider-value { text-align:center; font-size:1.1rem; font-weight:700; color:var(--gold); margin-top:6px; }
+
+        .checkbox-group { display:flex; flex-wrap:wrap; gap:8px; }
+        .checkbox-item { display:flex; align-items:center; gap:8px; cursor:pointer; padding:8px 12px; background:var(--light-gray); border-radius:8px; transition:all 0.3s; flex:1; min-width:130px; font-size:0.9rem; }
+        .checkbox-item:hover { background:var(--gold-light); }
+        .checkbox-item input { display:none; }
+        .checkmark { width:20px; height:20px; border:2px solid #ccc; border-radius:5px; display:flex; align-items:center; justify-content:center; transition:all 0.3s; flex-shrink:0; }
+        .checkbox-item input:checked + .checkmark { background:var(--gold); border-color:var(--gold); }
+        .checkbox-item input:checked + .checkmark::after { content:"\2713"; color:white; font-weight:bold; font-size:0.75rem; }
+
+        .highlight-box { background:linear-gradient(135deg,var(--cream) 0%,var(--card-bg) 100%); border:2px solid var(--gold); padding:22px; border-radius:12px; margin:20px 0; }
+        .highlight-box p { margin:0; font-style:italic; color:var(--text-muted); }
+
+        /* BILAN */
+        .bilan-meteo-card { background:linear-gradient(to right,#e3f2fd,#fff3e0,#e8f5e9); padding:22px; border-radius:12px; text-align:center; margin-bottom:15px; }
+        .bilan-meteo-card .emoji { font-size:2.8rem; margin-bottom:8px; }
+        .bilan-meteo-card .score { font-size:2rem; font-weight:700; color:var(--gold); }
+        .bilan-meteo-card .label { font-size:0.85rem; color:#666; margin-top:4px; }
+        .bilan-dual { display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:15px; }
+        .bilan-emotions { background:var(--cream); padding:18px; border-radius:12px; margin-bottom:15px; }
+        .emotion-bar { display:flex; align-items:center; gap:8px; margin:6px 0; }
+        .emotion-bar .name { width:100px; font-size:0.8rem; text-align:right; }
+        .emotion-bar .bar { flex:1; height:22px; background:#eee; border-radius:11px; overflow:hidden; }
+        .emotion-bar .bar-fill { height:100%; border-radius:11px; transition:width 0.5s; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; font-size:0.7rem; color:white; font-weight:600; }
+        .chart-container { background:var(--card-bg); border-radius:12px; padding:18px; margin-bottom:15px; }
+
+        .btn-action {
+            width:100%; padding:13px; border:none; border-radius:10px; font-weight:600; font-size:0.95rem;
+            cursor:pointer; transition:all 0.3s; font-family:inherit; margin-bottom:12px;
+        }
+        .btn-gold { background:var(--gold); color:var(--black); }
+        .btn-gold:hover { background:var(--gold-dark); color:white; }
+        .btn-red { background:var(--red); color:white; }
+        .btn-red:hover { background:var(--red-dark); }
+        .btn-outline { background:transparent; border:2px solid var(--gold); color:var(--gold); }
+        .btn-outline:hover { background:var(--gold-light); }
+        .action-buttons { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+        .action-buttons .btn-action { flex:1; min-width:200px; }
+
+        .footer { background:linear-gradient(135deg,#8B0000 0%,var(--red) 50%,#C41E3A 100%); color:white; text-align:center; padding:25px; margin-top:40px; }
+        .footer a { color:var(--gold); text-decoration:none; }
+        .footer-logo { font-family:'Great Vibes',cursive; font-size:1.8rem; color:var(--gold); margin-bottom:6px; }
+
+        .save-status { position:fixed; bottom:25px; right:25px; background:var(--gold); color:var(--black); padding:12px 22px; border-radius:25px; font-weight:600; opacity:0; transform:translateY(20px); transition:all 0.3s; z-index:1001; box-shadow:0 5px 20px rgba(212,175,55,0.4); }
+        .save-status.show { opacity:1; transform:translateY(0); }
+
+        /* MODAL */
+        .modal-overlay { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.6); z-index:2000; align-items:center; justify-content:center; }
+        .modal-overlay.show { display:flex; }
+        .modal-content { background:var(--card-bg); border-radius:16px; padding:35px; max-width:450px; width:90%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.3); }
+        .modal-content h3 { font-family:'Playfair Display',serif; margin-bottom:15px; font-size:1.3rem; }
+        .modal-content p { margin-bottom:20px; color:var(--text-muted); }
+        .modal-buttons { display:flex; gap:10px; justify-content:center; }
+        .modal-buttons button { padding:10px 25px; border-radius:8px; font-weight:600; cursor:pointer; font-family:inherit; border:none; font-size:0.95rem; }
+
+        /* CONFETTI */
+        .confetti-container { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:3000; overflow:hidden; }
+        .confetti-piece { position:absolute; width:10px; height:10px; top:-20px; opacity:0; animation:confettiFall 3s ease-out forwards; }
+        @keyframes confettiFall { 0%{opacity:1;transform:translateY(0) rotate(0deg);} 100%{opacity:0;transform:translateY(100vh) rotate(720deg);} }
+
+        /* CELEBRATION */
+        .celebration-overlay { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.7); z-index:2500; align-items:center; justify-content:center; }
+        .celebration-overlay.show { display:flex; }
+        .celebration-card { background:white; border-radius:20px; padding:40px; text-align:center; max-width:400px; width:90%; animation:celebPop 0.5s ease-out; }
+        @keyframes celebPop { 0%{transform:scale(0.5);opacity:0;} 100%{transform:scale(1);opacity:1;} }
+        .celebration-card .big-emoji { font-size:4rem; margin-bottom:15px; }
+        .celebration-card h3 { font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:10px; }
+        .celebration-card p { color:#666; margin-bottom:20px; }
+
+        @media (max-width:1024px) {
+            .section-inner { padding:30px 20px; }
+            .chart-container { padding:15px 10px; }
+            .week-tabs { overflow-x:auto; }
+        }
+        
+        @media (max-width:768px) {
+            .header { padding:10px 12px; }
+            .header-btn { padding:5px 10px; font-size:0.8rem; }
+            .tool-hero { padding:35px 18px; }
+            .tool-hero h1 { font-size:1.5rem; }
+            .section-inner { padding:20px 12px; }
+            .exercise-content { padding:18px 12px; }
+            .week-btn { padding:8px 14px; font-size:0.82rem; }
+            .partner-btn { padding:8px 14px; font-size:0.82rem; }
+            .checkbox-item { min-width:110px; }
+            textarea, input[type="text"] { font-size:16px !important; }
+            .emotion-bar .name { width:80px; font-size:0.75rem; }
+            .bilan-dual { grid-template-columns:1fr; }
+            .controls-bar { flex-direction:column; align-items:stretch; }
+            .action-buttons { flex-direction:column; }
+            .action-buttons .btn-action { min-width:auto; }
+            .disclaimer-header { padding:14px 18px; }
+            .disclaimer-header h3 { font-size:0.95rem; }
+            .disclaimer-inner { padding:18px; }
+        }
+        @media (max-width:480px) {
+            .header { padding:8px 10px; }
+            .tool-hero h1 { font-size:1.3rem; }
+            .tool-hero .subtitle { font-size:1.1rem; }
+            .week-btn { padding:7px 10px; font-size:0.78rem; }
+            .checkbox-item { min-width:100%; }
+            .chart-container { padding:10px 5px; }
+            .exercise-header h2 { font-size:1.1rem; }
+            .disclaimer-header { padding:12px 14px; }
+            .disclaimer-header h3 { font-size:0.85rem; }
+        }
+        /* DISCLAIMERS */
+        .disclaimer-section { background:var(--card-bg); margin:30px auto; max-width:900px; border-radius:12px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.08); border:1px solid var(--gold); }
+        .disclaimer-item { border-bottom:1px solid var(--gold-light); }
+        .disclaimer-item:last-child { border-bottom:none; }
+        .disclaimer-header {
+            background:linear-gradient(135deg,var(--red-dark) 0%,var(--red) 100%);
+            padding:16px 20px;
+            cursor:pointer;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            transition:all 0.3s;
+            user-select:none;
+        }
+        .disclaimer-header:hover { background:linear-gradient(135deg,var(--red) 0%,var(--red-light) 100%); }
+        .disclaimer-header h3 { margin:0; font-size:1rem; font-weight:600; color:var(--white); display:flex; align-items:center; gap:10px; }
+        .disclaimer-arrow { font-size:1.2rem; transition:transform 0.3s; color:var(--white); font-weight:bold; }
+        .disclaimer-item.open .disclaimer-arrow { transform:rotate(90deg); }
+        .disclaimer-content { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+        .disclaimer-item.open .disclaimer-content { max-height:2000px; }
+        .disclaimer-inner { padding:20px; line-height:1.8; color:var(--text); background:var(--card-bg); }
+        .disclaimer-inner p { margin-bottom:12px; }
+        .disclaimer-inner ul { margin:10px 0 10px 20px; }
+        .disclaimer-inner li { margin-bottom:8px; }
+        .disclaimer-inner strong { color:var(--red); font-weight:700; }
+        .disclaimer-inner a { color:var(--gold); text-decoration:none; font-weight:600; }
+        
+        /* Alternance rouge/or */
+        .disclaimer-item:nth-child(odd) .disclaimer-header { background:linear-gradient(135deg,var(--red-dark) 0%,var(--red) 100%); }
+        .disclaimer-item:nth-child(odd) .disclaimer-header:hover { background:linear-gradient(135deg,var(--red) 0%,var(--red-light) 100%); }
+        .disclaimer-item:nth-child(even) .disclaimer-header { background:linear-gradient(135deg,var(--gold-dark) 0%,var(--gold) 100%); }
+        .disclaimer-item:nth-child(even) .disclaimer-header:hover { background:linear-gradient(135deg,var(--gold) 0%,#f0d060 100%); }
+        .disclaimer-item:nth-child(even) .disclaimer-header h3 { color:var(--black); }
+        .disclaimer-item:nth-child(even) .disclaimer-arrow { color:var(--black); }
+        .disclaimer-inner a:hover { text-decoration:underline; }
+
+        /* URGENCES CARDS */
+        .urgences-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0; }
+        .urgence-card {
+            background:linear-gradient(135deg,var(--red) 0%,var(--red-dark) 100%);
+            color:white;
+            padding:16px;
+            border-radius:10px;
+            text-align:center;
+            transition:transform 0.3s,box-shadow 0.3s;
+            cursor:pointer;
+        }
+        .urgence-card:hover { transform:translateY(-3px); box-shadow:0 6px 20px rgba(226,29,27,0.4); }
+        .urgence-card .icon { font-size:2rem; margin-bottom:8px; }
+        .urgence-card .title { font-weight:700; font-size:0.9rem; margin-bottom:6px; }
+        .urgence-card .number { font-size:1.3rem; font-weight:700; letter-spacing:1px; }
+        .urgence-card .hours { font-size:0.75rem; opacity:0.9; margin-top:4px; }
+
+        @media (max-width:768px) {
+            .disclaimer-header { padding:14px 16px; }
+            .disclaimer-header h3 { font-size:0.9rem; }
+            .disclaimer-inner { padding:16px; }
+            .urgences-grid { grid-template-columns:1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo"><img src="data:image/png;base64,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" alt="Lidy Williams Coaching" style="height:36px;display:block;"></div>
+    <div class="header-right">
+        <button class="header-btn" onclick="toggleDarkMode()" id="darkModeBtn">🌙</button>
+        <button class="header-btn gold" onclick="saveAllData()">💾 Sauvegarder</button>
+    </div>
+</header>
+
+<div id="saveStatus" class="save-status">✓ Sauvegardé !</div>
+
+<main>
+<div class="tool-hero">
+    <h1>💬 Check-in érotique hebdomadaire</h1>
+    <div class="subtitle">Un rituel pour nourrir votre intimité</div>
+    <p class="description">Un rituel hebdomadaire pour maintenir le dialogue sur votre intimité. Chaque partenaire remplit son propre check-in. Suivez votre évolution sur 4 semaines.</p>
+</div>
+
+<div class="section-inner">
+
+    <!-- CONTROLS: MONTH + PARTNER -->
+    <div class="controls-bar">
+        <div class="month-selector">
+            <select id="monthSelect" onchange="switchMonth(this.value)"></select>
+            <button onclick="newMonth()">📅 Nouveau mois</button>
+        </div>
+        <div class="partner-toggle">
+            <button class="partner-btn active" id="partnerABtn" onclick="switchPartner('A')">❤️ Partenaire A</button>
+            <button class="partner-btn" id="partnerBBtn" onclick="switchPartner('B')">💙 Partenaire B</button>
+        </div>
+    </div>
+
+    <!-- WEEK TABS -->
+    <div class="week-tabs" id="weekTabs">
+        <button class="week-btn active" onclick="showWeek(1)">Semaine 1</button>
+        <button class="week-btn" onclick="showWeek(2)">Semaine 2</button>
+        <button class="week-btn" onclick="showWeek(3)">Semaine 3</button>
+        <button class="week-btn" onclick="showWeek(4)">Semaine 4</button>
+        <button class="week-btn bilan-btn" onclick="showWeek(5)">📊 Bilan</button>
+    </div>
+
+    <!-- QUOTE -->
+    <div class="quote-box" id="quoteBox"></div>
+
+    <!-- WEEKS 1-4 (generated by JS) -->
+    <div class="week-content active" id="week-1"></div>
+    <div class="week-content" id="week-2"></div>
+    <div class="week-content" id="week-3"></div>
+    <div class="week-content" id="week-4"></div>
+
+    <!-- BILAN -->
+    <div class="week-content" id="week-5">
+        <div class="exercise-box">
+            <div class="exercise-header" style="background:linear-gradient(135deg,var(--gold) 0%,var(--gold-dark) 100%);">
+                <div class="exercise-icon">📊</div>
+                <h4>Bilan du mois</h4>
+            </div>
+            <div class="exercise-content">
+                <button class="btn-action btn-gold" onclick="calculerBilan()">🔄 Calculer le bilan</button>
+
+                <div class="bilan-dual">
+                    <div class="bilan-meteo-card">
+                        <div style="font-size:0.8rem;color:#999;margin-bottom:4px;">❤️ Partenaire A</div>
+                        <div class="emoji" id="bilan_meteo_emoji_A">🌤️</div>
+                        <div class="score" id="bilan_meteo_score_A">--/10</div>
+                        <div class="label" id="bilan_meteo_label_A">Météo moyenne</div>
+                    </div>
+                    <div class="bilan-meteo-card">
+                        <div style="font-size:0.8rem;color:#999;margin-bottom:4px;">💙 Partenaire B</div>
+                        <div class="emoji" id="bilan_meteo_emoji_B">🌤️</div>
+                        <div class="score" id="bilan_meteo_score_B">--/10</div>
+                        <div class="label" id="bilan_meteo_label_B">Météo moyenne</div>
+                    </div>
+                </div>
+
+                <div class="chart-container"><canvas id="meteoChart" height="200"></canvas></div>
+                <div class="chart-container"><canvas id="desirChart" height="200"></canvas></div>
+                <div class="chart-container"><canvas id="radarChart" height="280"></canvas></div>
+
+                <div class="form-group">
+                    <label>💬 Émotions sur le mois</label>
+                    <div class="bilan-emotions" id="bilan_emotions_resume">
+                        <p style="color:#666;text-align:center;">Cliquez sur « Calculer le bilan » pour voir le résumé</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>📈 Ce qui s'est amélioré dans notre intimité ce mois-ci...</label>
+                    <textarea data-save="bilan_ameliore" data-shared="true" placeholder="Les progrès observés..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>⚠️ Ce qui reste difficile ou à travailler...</label>
+                    <textarea data-save="bilan_difficile" data-shared="true" placeholder="Les défis persistants..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>💡 Les prises de conscience importantes...</label>
+                    <textarea data-save="bilan_conscience" data-shared="true" placeholder="Ce que vous avez appris l'un sur l'autre..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>🎯 Nos objectifs pour le mois prochain...</label>
+                    <textarea data-save="bilan_objectifs" data-shared="true" placeholder="Ce que vous voulez cultiver ensemble..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>❤️ Ce que ces check-ins ont apporté à notre couple...</label>
+                    <textarea data-save="bilan_apport" data-shared="true" placeholder="La valeur de ce rituel pour vous..."></textarea>
+                </div>
+
+                <button class="btn-action btn-gold" onclick="exportPDF()">📄 Télécharger le bilan PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONSEIL -->
+    <div class="highlight-box">
+        <p style="text-align:center;"><strong>💡 Conseil :</strong> Faites ce check-in chaque semaine au même moment (ex: dimanche soir). Chaque partenaire remplit sa partie, puis lisez vos réponses ensemble.</p>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="action-buttons">
+        <button class="btn-action btn-red" onclick="showResetModal()">🗑️ Réinitialiser</button>
+    </div>
+</div>
+</main>
+
+<!-- DISCLAIMERS -->
+<section class="disclaimer-section">
+    <!-- DISCLAIMER 0: Bandeau 18+ (FERMÉ) -->
+    <div class="disclaimer-item">
+        <div class="disclaimer-header" onclick="toggleDisclaimer(this)">
+            <h3>⚠️ CONTENU RÉSERVÉ AUX 18 ANS ET PLUS</h3>
+            <span class="disclaimer-arrow">▶</span>
+        </div>
+        <div class="disclaimer-content">
+            <div class="disclaimer-inner">
+                <p><strong>Ce programme s'adresse exclusivement aux adultes de 18 ans et plus.</strong></p>
+                <p>Les exercices proposés abordent la sexualité et l'intimité de manière explicite dans un cadre éducatif et de développement personnel.</p>
+                <p><strong>En utilisant cet outil, vous confirmez :</strong></p>
+                <ul>
+                    <li>Être majeur(e) et avoir au moins 18 ans</li>
+                    <li>Accepter d'explorer des questions intimes</li>
+                    <li>Vous engager dans un cadre de respect mutuel et de consentement libre et éclairé</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- DISCLAIMER 1: Avertissement important (FERMÉ) -->
+    <div class="disclaimer-item">
+        <div class="disclaimer-header" onclick="toggleDisclaimer(this)">
+            <h3>⚠️ Avertissement important</h3>
+            <span class="disclaimer-arrow">▶</span>
+        </div>
+        <div class="disclaimer-content">
+            <div class="disclaimer-inner">
+                <p><strong>Ce programme est un outil de développement personnel et de communication dans le couple.</strong></p>
+                <p><strong>Il ne remplace en aucun cas :</strong></p>
+                <ul>
+                    <li>Une thérapie de couple ou individuelle</li>
+                    <li>Un suivi psychologique professionnel</li>
+                    <li>Un accompagnement médical ou sexologique</li>
+                    <li>Une intervention en cas de crise conjugale grave</li>
+                </ul>
+                <p><strong>En cas de violence conjugale, de détresse psychologique ou de situation d'urgence, contactez immédiatement les services d'aide professionnels.</strong></p>
+                <p>Les exercices proposés sont destinés à des couples adultes consentants, dans une relation saine et égalitaire.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DISCLAIMER 2: Cadre d'utilisation -->
+    <div class="disclaimer-item">
+        <div class="disclaimer-header" onclick="toggleDisclaimer(this)">
+            <h3>📋 Cadre d'utilisation</h3>
+            <span class="disclaimer-arrow">▶</span>
+        </div>
+        <div class="disclaimer-content">
+            <div class="disclaimer-inner">
+                <p><strong>Public cible :</strong> Cet outil s'adresse exclusivement aux personnes majeures (18 ans et plus).</p>
+                
+                <p><strong>Objectif :</strong> Faciliter la communication et l'introspection dans le cadre d'une relation de couple saine.</p>
+                
+                <p><strong>Durée recommandée :</strong> Prévoir 30 à 45 minutes par semaine pour compléter le check-in ensemble dans un moment calme.</p>
+                
+                <p><strong>Fréquence :</strong> Un rituel hebdomadaire pour de meilleurs résultats et maintenir la connexion.</p>
+                
+                <p><strong>Confidentialité :</strong> Vos échanges restent privés entre vous deux. Personne d'autre ne verra vos réponses.</p>
+                
+                <p><strong>Limites :</strong></p>
+                <ul>
+                    <li>Ne constitue pas un conseil professionnel personnalisé</li>
+                    <li>Les résultats dépendent de l'engagement des deux partenaires</li>
+                    <li>Ne garantit pas de résultats spécifiques</li>
+                    <li>Nécessite le consentement libre et éclairé des deux partenaires</li>
+                </ul>
+                
+                <p><strong style="color:#E21D1B;">⚠️ Quand NE PAS utiliser cet outil :</strong></p>
+                <ul>
+                    <li><strong>Violence :</strong> En cas de violence physique, psychologique, sexuelle ou économique</li>
+                    <li><strong>Contrainte :</strong> Si l'un des partenaires se sent forcé ou obligé de participer</li>
+                    <li><strong>Crise aiguë :</strong> En situation d'urgence nécessitant une intervention immédiate</li>
+                    <li><strong>Détresse :</strong> Si vous vivez une détresse psychologique importante</li>
+                </ul>
+                <p style="font-style:italic; color:#666;">Dans ces situations, consultez immédiatement un professionnel ou contactez les ressources d'urgence.</p>
+                
+                <p><strong>Responsabilité :</strong> L'utilisation de cet outil se fait sous votre seule responsabilité. Lidy Williams Coaching ne peut être tenu responsable des décisions prises suite à l'utilisation de ce programme.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DISCLAIMER 3: Mode d'emploi -->
+    <div class="disclaimer-item">
+        <div class="disclaimer-header" onclick="toggleDisclaimer(this)">
+            <h3>📖 Mode d'emploi</h3>
+            <span class="disclaimer-arrow">▶</span>
+        </div>
+        <div class="disclaimer-content">
+            <div class="disclaimer-inner">
+                <p><strong>Pour profiter pleinement de ce rituel :</strong></p>
+                
+                <p><strong>1. Remplissage individuel</strong></p>
+                <ul>
+                    <li>Chaque partenaire remplit son propre check-in de façon indépendante</li>
+                    <li>Prenez le temps d'être honnête avec vous-même</li>
+                    <li>Il n'y a pas de "bonnes" ou "mauvaises" réponses</li>
+                </ul>
+                
+                <p><strong>2. Partage en couple</strong></p>
+                <ul>
+                    <li>Choisissez un moment calme où vous ne serez pas dérangés</li>
+                    <li>Partagez vos réponses l'un après l'autre, sans interruption</li>
+                    <li>Écoutez avec bienveillance et curiosité</li>
+                </ul>
+                
+                <p><strong>3. Communication bienveillante</strong></p>
+                <ul>
+                    <li><strong>Utilisez le "je"</strong> : "Je me suis senti·e..." plutôt que "Tu m'as fait..."</li>
+                    <li><strong>Accueillez sans juger</strong> : Les émotions de votre partenaire sont valides</li>
+                    <li><strong>Posez des questions</strong> : "Comment puis-je mieux comprendre ?"</li>
+                    <li><strong>Validez les efforts</strong> : "Merci d'avoir partagé cela avec moi"</li>
+                </ul>
+                
+                <p><strong>4. Célébrez vos progrès</strong></p>
+                <ul>
+                    <li>Reconnaissez les petites victoires</li>
+                    <li>Soulignez les moments de connexion</li>
+                    <li>Soyez patients : le changement prend du temps</li>
+                </ul>
+                
+                <p style="background:linear-gradient(135deg,#FFF8E7 0%,#fff 100%); padding:12px; border-left:4px solid #D4AF37; border-radius:6px; font-style:italic; margin-top:15px;">
+                    💡 <strong>Conseil :</strong> Si un exercice génère de l'inconfort ou de la tension, faites une pause. Vous pouvez toujours y revenir plus tard ou consulter un·e professionnel·le pour vous accompagner.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DISCLAIMER 4: Urgences QC -->
+    <div class="disclaimer-item">
+        <div class="disclaimer-header" onclick="toggleDisclaimer(this)">
+            <h3>🆘 Ressources d'urgence (Québec)</h3>
+            <span class="disclaimer-arrow">▶</span>
+        </div>
+        <div class="disclaimer-content">
+            <div class="disclaimer-inner">
+                <p><strong>Si vous vivez une situation d'urgence ou de détresse, contactez immédiatement :</strong></p>
+                <div class="urgences-grid">
+                    <div class="urgence-card">
+                        <div class="icon">🚨</div>
+                        <div class="title">Urgence immédiate</div>
+                        <div class="number">911</div>
+                        <div class="hours">24/7</div>
+                    </div>
+                    <div class="urgence-card">
+                        <div class="icon">💔</div>
+                        <div class="title">Violence conjugale</div>
+                        <div class="number">1-800-363-9010</div>
+                        <div class="hours">SOS Violence conjugale - 24/7</div>
+                    </div>
+                    <div class="urgence-card">
+                        <div class="icon">🤝</div>
+                        <div class="title">Détresse psychologique</div>
+                        <div class="number">514-935-1101</div>
+                        <div class="hours">Tel-Aide - 24/7</div>
+                    </div>
+                    <div class="urgence-card">
+                        <div class="icon">⚕️</div>
+                        <div class="title">Info-Santé</div>
+                        <div class="number">811</div>
+                        <div class="hours">Conseils santé - 24/7</div>
+                    </div>
+                    <div class="urgence-card">
+                        <div class="icon">🌈</div>
+                        <div class="title">Prévention suicide</div>
+                        <div class="number">1-866-277-3553</div>
+                        <div class="hours">Suicide Action MTL - 24/7</div>
+                    </div>
+                    <div class="urgence-card">
+                        <div class="icon">🛡️</div>
+                        <div class="title">Victimes d'actes criminels</div>
+                        <div class="number">1-866-532-2822</div>
+                        <div class="hours">CAVAC - Lun-Ven 8h30-20h</div>
+                    </div>
+                </div>
+                <p style="margin-top:15px;"><strong>Ces services sont gratuits, confidentiels et disponibles en français.</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DISCLAIMER 5: Loi 25 -->
+    <div class="disclaimer-item">
+        <div class="disclaimer-header" onclick="toggleDisclaimer(this)">
+            <h3>🔒 Protection des données (Loi 25 - Québec)</h3>
+            <span class="disclaimer-arrow">▶</span>
+        </div>
+        <div class="disclaimer-content">
+            <div class="disclaimer-inner">
+                <p><strong>Vos données restent privées et sécurisées.</strong></p>
+                
+                <p><strong>Stockage 100% local :</strong> Toutes vos réponses sont enregistrées uniquement dans le navigateur de votre appareil (localStorage). Aucune donnée n'est transmise à des serveurs externes, jamais.</p>
+                
+                <p><strong>Durée de conservation :</strong> Vos données sont conservées indéfiniment dans votre navigateur jusqu'à ce que vous les supprimiez manuellement ou effaciez l'historique/cache de votre navigateur.</p>
+                
+                <p><strong>Vous gardez le contrôle total :</strong></p>
+                <ul>
+                    <li>Vous êtes le seul gestionnaire de vos données</li>
+                    <li>Vous pouvez exporter vos données en PDF à tout moment</li>
+                    <li>Vous pouvez réinitialiser vos données via le bouton prévu</li>
+                    <li>Effacer les données de votre navigateur supprimera définitivement vos réponses</li>
+                </ul>
+                
+                <p><strong>Sécurité :</strong> Aucun compte utilisateur. Aucune collecte d'information personnelle. Aucun partage de données avec des tiers. Aucun tracking.</p>
+                
+                <p><strong style="color:#E21D1B;">⚠️ IMPORTANT - Appareil partagé :</strong></p>
+                <ul>
+                    <li>Si vous partagez votre appareil avec d'autres personnes, vos données peuvent être visibles par ces personnes</li>
+                    <li><strong>Solution :</strong> Utilisez un navigateur en mode privé/incognito OU effacez vos données après chaque utilisation</li>
+                    <li>Pour une confidentialité maximale, utilisez votre appareil personnel</li>
+                </ul>
+                
+                <p><strong>Export PDF :</strong> Vos exports PDF sont sauvegardés dans votre dossier Téléchargements. Gérez-les selon vos besoins de confidentialité (suppression, stockage sécurisé, etc.).</p>
+                
+                <p><strong>Multi-appareils :</strong> Si vous utilisez plusieurs appareils (téléphone, tablette, ordinateur), vos données ne seront PAS synchronisées automatiquement. Chaque appareil conserve ses propres données localement.</p>
+                
+                <p style="background:linear-gradient(135deg,#FFF8E7 0%,#fff 100%); padding:12px; border-left:4px solid #D4AF37; border-radius:6px; font-style:italic; margin-top:15px;">
+                    💡 <strong>Bon à savoir :</strong> Cette approche 100% locale garantit votre vie privée, mais nécessite que vous preniez soin de vos données vous-même. Pensez à exporter régulièrement vos check-ins en PDF si vous souhaitez les conserver à long terme.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DISCLAIMER 6: FAQ -->
+    <div class="disclaimer-item">
+        <div class="disclaimer-header" onclick="toggleDisclaimer(this)">
+            <h3>❓ Questions fréquentes</h3>
+            <span class="disclaimer-arrow">▶</span>
+        </div>
+        <div class="disclaimer-content">
+            <div class="disclaimer-inner">
+                <p><strong>Mes données sont-elles vraiment privées ?</strong></p>
+                <p>Oui, à 100%. Tout reste dans votre navigateur. Lidy Williams Coaching n'a aucun accès à vos réponses.</p>
+                
+                <p><strong>Que faire si mon partenaire refuse de participer ?</strong></p>
+                <p>Vous pouvez utiliser l'outil en solo pour votre propre introspection. Toutefois, l'outil est conçu pour être utilisé en couple. Si votre partenaire n'est pas prêt, vous pourriez :</p>
+                <ul>
+                    <li>Lui expliquer vos intentions et l'objectif du rituel</li>
+                    <li>Proposer d'essayer une seule fois pour voir</li>
+                    <li>Consulter un·e professionnel·le pour vous accompagner tous les deux</li>
+                </ul>
+                
+                <p><strong>Puis-je utiliser cet outil seul·e ?</strong></p>
+                <p>Oui ! Même si l'outil est conçu pour les couples, vous pouvez l'utiliser seul·e pour mieux comprendre vos besoins et vos émotions. Cela peut être un bon point de départ avant d'inviter votre partenaire.</p>
+                
+                <p><strong>Combien de temps garder mes données ?</strong></p>
+                <p>C'est vous qui décidez ! Certaines personnes aiment garder un historique de plusieurs mois pour voir leur évolution. D'autres préfèrent réinitialiser chaque mois. Il n'y a pas de bonne ou mauvaise approche.</p>
+                
+                <p><strong>L'outil fonctionne-t-il pour les relations non-monogames ?</strong></p>
+                <p>Absolument ! Cet outil s'adapte à toutes les formes de relations : monogamie, polyamour, relations ouvertes, etc. L'important est que chaque personne impliquée puisse exprimer ses besoins et ses émotions.</p>
+                
+                <p><strong>Que faire si un exercice génère du conflit ?</strong></p>
+                <p>C'est normal que certains sujets soient sensibles. Si un exercice crée une tension :</p>
+                <ul>
+                    <li>Faites une pause et respirez</li>
+                    <li>Rappelez-vous que l'objectif est la connexion, pas d'avoir raison</li>
+                    <li>Utilisez le "je" : "Je me sens..." au lieu de "Tu fais..."</li>
+                    <li>Si la tension persiste, envisagez l'aide d'un·e professionnel·le</li>
+                </ul>
+                
+                <p><strong>Puis-je imprimer mes réponses ?</strong></p>
+                <p>Oui ! Utilisez le bouton "📥 Exporter en PDF" pour sauvegarder et imprimer vos check-ins.</p>
+                
+                <p style="background:linear-gradient(135deg,#FFF8E7 0%,#fff 100%); padding:12px; border-left:4px solid #D4AF37; border-radius:6px; margin-top:15px;">
+                    <strong>Une autre question ?</strong> N'hésitez pas à contacter Lidy Williams Coaching via le site web : <a href="https://www.lidywilliams-coaching.com" target="_blank" style="color:#D4AF37;">www.lidywilliams-coaching.com</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="footer">
+    <div class="footer-logo">Lidy Williams Coaching</div>
+    <p style="margin-top:8px; font-size:0.85rem; line-height:1.6; color:rgba(255,255,255,0.9) !important;">
+        <strong style="color:#D4AF37 !important;">© 2025 Lidy Williams Coaching — Tous droits réservés</strong><br>
+        <a href="https://www.lidywilliams-coaching.com" target="_blank" style="color:#D4AF37 !important;">www.lidywilliams-coaching.com</a>
+    </p>
+    <p style="margin-top:12px; font-size:0.75rem; line-height:1.5; opacity:0.8; color:rgba(255,255,255,0.75) !important;">
+        <strong style="color:#fff !important;">Avis de non-affiliation :</strong> Facebook™, Instagram™, YouTube™ et TikTok™ sont des marques déposées appartenant respectivement à Meta Platforms Inc., Google LLC et ByteDance Ltd. Lidy Williams Coaching n'est ni affilié, ni approuvé, ni sponsorisé par ces entreprises. Les résultats peuvent varier d'une personne à l'autre.
+    </p>
+    <p style="margin-top:8px; font-size:0.7rem; opacity:0.7; color:rgba(255,255,255,0.65) !important;">
+        Date d'entrée en vigueur : 4 février 2026
+    </p>
+</div>
+
+<!-- MODAL RESET -->
+<div class="modal-overlay" id="resetModal">
+    <div class="modal-content">
+        <h3>🗑️ Réinitialiser les données ?</h3>
+        <p>Cette action effacera toutes vos réponses pour le mois en cours. Les mois archivés seront conservés.</p>
+        <div class="modal-buttons">
+            <button style="background:#eee;color:#333;" onclick="closeResetModal()">Annuler</button>
+            <button style="background:var(--red);color:white;" onclick="confirmReset()">Réinitialiser</button>
+        </div>
+    </div>
+</div>
+
+<!-- CELEBRATION -->
+<div class="celebration-overlay" id="celebrationOverlay">
+    <div class="celebration-card">
+        <div class="big-emoji" id="celebEmoji">🎉</div>
+        <h3 id="celebTitle">Bravo !</h3>
+        <p id="celebText"></p>
+        <button class="btn-action btn-gold" style="width:auto;padding:10px 30px;" onclick="closeCelebration()">Merci !</button>
+    </div>
+</div>
+
+<!-- CONFETTI -->
+<div class="confetti-container" id="confettiContainer"></div>
+<script>
+/* ============================== CONSTANTS ============================== */
+var STORE_KEY = "lidy_checkin_v2";
+var meteoChartObj = null, desirChartObj = null, radarChartObj = null;
+var currentWeek = 1;
+
+var EMOTIONS = [
+    {id:"connecte",label:"Connecté(e)",color:"#4CAF50"},
+    {id:"distant",label:"Distant(e)",color:"#2196F3"},
+    {id:"desire",label:"Désiré(e)",color:"#E91E63"},
+    {id:"ignore",label:"Ignoré(e)",color:"#9E9E9E"},
+    {id:"libre",label:"Libre",color:"#FF9800"},
+    {id:"pression",label:"Sous pression",color:"#F44336"},
+    {id:"curieux",label:"Curieux(se)",color:"#9C27B0"},
+    {id:"fatigue",label:"Fatigué(e)",color:"#795548"}
+];
+
+var QUOTES = [
+    "« L\u2019intimité ne se maintient pas par hasard, elle se cultive par choix. »",
+    "« Chaque conversation honnête est un pas vers une connexion plus profonde. »",
+    "« Le désir se nourrit de curiosité et d\u2019attention mutuelle. »",
+    "« Oser dire ce qu\u2019on ressent, c\u2019est offrir un cadeau à l\u2019autre. »",
+    "« La vulnérabilité partagée est le terreau de l\u2019intimité véritable. »"
+];
+
+/* ============================== STORE ============================== */
+function getStore() {
+    var s = localStorage.getItem(STORE_KEY);
+    if (s) return JSON.parse(s);
+    return {
+        meta: { currentMonth:getCurrentMonth(), partner:"A", darkMode:false, streak:0, streakLastWeek:"", celebShown:{} },
+        months: {}
+    };
+}
+function saveStore(store) { localStorage.setItem(STORE_KEY, JSON.stringify(store)); }
+
+function getCurrentMonth() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0");
+}
+function formatMonth(m) {
+    var parts = m.split("-");
+    var months = ["","Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+    return months[parseInt(parts[1])] + " " + parts[0];
+}
+
+function getMonthData(store, month) {
+    if (!store.months[month]) store.months[month] = {};
+    return store.months[month];
+}
+
+/* ============================== MIGRATION V1 ============================== */
+function migrateV1() {
+    var old = localStorage.getItem("lidy_checkin_erotique_v1");
+    if (!old) return;
+    var oldData = JSON.parse(old);
+    var store = getStore();
+    var month = store.meta.currentMonth;
+    var md = getMonthData(store, month);
+    Object.keys(oldData).forEach(function(key) {
+        var newKey = key.replace("checkin_","");
+        if (newKey.startsWith("bilan_")) {
+            md[newKey] = oldData[key];
+        } else {
+            md["A_" + newKey] = oldData[key];
+        }
+    });
+    saveStore(store);
+    localStorage.removeItem("lidy_checkin_erotique_v1");
+}
+
+/* ============================== RENDER WEEKS ============================== */
+function renderAllWeeks() {
+    for (var w = 1; w <= 4; w++) { renderWeek(w); }
+}
+
+function renderWeek(w) {
+    var container = document.getElementById("week-" + w);
+    if (!container) return;
+    var html = '<div class="exercise-box"><div class="exercise-header"><div class="exercise-icon">📅</div><h4>Semaine ' + w + '</h4></div><div class="exercise-content">';
+
+    // Engagement reminder for weeks 2-4
+    if (w > 1) {
+        html += '<div class="engagement-reminder" id="engReminder' + w + '"><div class="label">🎯 Votre engagement de la semaine précédente</div><div class="text" id="engReminderText' + w + '"><em>Aucun engagement saisi en semaine ' + (w-1) + '</em></div></div>';
+    }
+
+    html += '<div class="form-group"><label>Date du check-in</label><input type="date" data-save="s' + w + '_date" style="cursor:pointer;"></div>';
+
+    // Météo slider
+    html += '<div class="form-group"><label>🌡️ Ma météo intime cette semaine</label><div class="slider-container"><div class="slider-labels"><span>☁️ Nuageux</span><span>☀️ Radieux</span></div><input type="range" min="1" max="10" value="5" class="slider-meteo" data-save="s' + w + '_meteo" oninput="updateSlider(this)"><div class="slider-value">5/10</div></div></div>';
+
+    // Désir slider
+    html += '<div class="form-group"><label>🔥 Mon niveau de désir cette semaine</label><div class="slider-container"><div class="slider-labels"><span>😌 Calme</span><span>🔥 Intense</span></div><input type="range" min="1" max="10" value="5" class="slider-desir" data-save="s' + w + '_desir" oninput="updateSlider(this)"><div class="slider-value">5/10</div></div></div>';
+
+    // Emotions
+    html += '<div class="form-group"><label>💭 « Cette semaine, je me suis senti(e)... »</label><div class="checkbox-group">';
+    EMOTIONS.forEach(function(em) {
+        html += '<label class="checkbox-item"><input type="checkbox" data-save="s' + w + '_' + em.id + '"><span class="checkmark"></span><span>' + em.label + '</span></label>';
+    });
+    html += '</div></div>';
+
+    // Text fields
+    var fields = [
+        {key:"proche",label:"✨ Un moment où je me suis senti(e) proche de toi...",ph:"Décrivez ce moment..."},
+        {key:"manque",label:"💔 Un moment où j\u2019aurais aimé plus de connexion...",ph:"Ce qui vous a manqué..."},
+        {key:"besoin",label:"🌱 Ce dont j\u2019aurais besoin la semaine prochaine...",ph:"Plus de tendresse, de temps, de jeu..."},
+        {key:"proposer",label:"💡 Ce que j\u2019aimerais te proposer...",ph:"Une idée, un moment, une envie..."},
+        {key:"appreciation",label:"🙏 Ce que j\u2019ai apprécié chez toi cette semaine...",ph:"Un geste, une attention..."},
+        {key:"engagement",label:"🎯 Notre engagement pour la semaine prochaine",ph:"Ensemble, nous nous engageons à..."}
+    ];
+    fields.forEach(function(f) {
+        html += '<div class="form-group"><label>' + f.label + '</label><textarea data-save="s' + w + '_' + f.key + '" placeholder="' + f.ph + '"></textarea></div>';
+    });
+
+    // Retour engagement for weeks 2-4
+    if (w > 1) {
+        html += '<div class="form-group"><label>🔄 Avons-nous tenu notre engagement de la semaine dernière ?</label><textarea data-save="s' + w + '_retour" placeholder="Comment ça s\u2019est passé..."></textarea></div>';
+    }
+
+    html += '</div></div>';
+    container.innerHTML = html;
+}
+
+/* ============================== FORM DATA ============================== */
+function saveAllData() {
+    var store = getStore();
+    var partner = store.meta.partner;
+    var month = store.meta.currentMonth;
+    var md = getMonthData(store, month);
+
+    document.querySelectorAll("[data-save]").forEach(function(el) {
+        var key = el.getAttribute("data-save");
+        var isShared = el.hasAttribute("data-shared");
+        var storeKey = isShared ? key : (partner + "_" + key);
+        if (el.type === "checkbox") { md[storeKey] = el.checked; }
+        else if (el.type === "range") { md[storeKey] = el.value; }
+        else { md[storeKey] = el.value; }
+    });
+
+    saveStore(store);
+    updateCompletionBadges();
+    updateStreak();
+    checkCelebration();
+
+    var status = document.getElementById("saveStatus");
+    status.classList.add("show");
+    setTimeout(function(){ status.classList.remove("show"); }, 2000);
+}
+
+function loadFormData() {
+    var store = getStore();
+    var partner = store.meta.partner;
+    var month = store.meta.currentMonth;
+    var md = getMonthData(store, month);
+
+    document.querySelectorAll("[data-save]").forEach(function(el) {
+        var key = el.getAttribute("data-save");
+        var isShared = el.hasAttribute("data-shared");
+        var storeKey = isShared ? key : (partner + "_" + key);
+        var val = md[storeKey];
+        if (val !== undefined) {
+            if (el.type === "checkbox") { el.checked = val; }
+            else if (el.type === "range") { el.value = val; updateSlider(el); }
+            else { el.value = val; }
+        } else {
+            if (el.type === "checkbox") { el.checked = false; }
+            else if (el.type === "range") { el.value = 5; updateSlider(el); }
+            else { el.value = ""; }
+        }
+    });
+
+    // Load engagement reminders
+    for (var w = 2; w <= 4; w++) {
+        var engKey = partner + "_s" + (w-1) + "_engagement";
+        var txt = md[engKey];
+        var el = document.getElementById("engReminderText" + w);
+        if (el) {
+            el.innerHTML = txt ? ("« " + txt + " »") : ("<em>Aucun engagement saisi en semaine " + (w-1) + "</em>");
+        }
+    }
+}
+
+function updateSlider(slider) {
+    var val = slider.value;
+    var parent = slider.closest(".slider-container");
+    if (parent) {
+        var display = parent.querySelector(".slider-value");
+        if (display) display.textContent = val + "/10";
+    }
+}
+
+/* ============================== UI NAVIGATION ============================== */
+function showWeek(n) {
+    currentWeek = n;
+    document.querySelectorAll(".week-content").forEach(function(el){ el.classList.remove("active"); });
+    var btns = document.querySelectorAll(".week-btn");
+    btns.forEach(function(el){ el.classList.remove("active"); });
+    var weekEl = document.getElementById("week-" + n);
+    if (weekEl) weekEl.classList.add("active");
+    if (btns[n-1]) btns[n-1].classList.add("active");
+    if (n === 5) calculerBilan();
+    updateQuote();
+    window.scrollTo({top:200,behavior:"smooth"});
+}
+
+function switchPartner(p) {
+    saveAllData();
+    var store = getStore();
+    store.meta.partner = p;
+    saveStore(store);
+    document.getElementById("partnerABtn").classList.toggle("active", p === "A");
+    document.getElementById("partnerBBtn").classList.toggle("active", p === "B");
+    loadFormData();
+}
+
+function switchMonth(m) {
+    saveAllData();
+    var store = getStore();
+    store.meta.currentMonth = m;
+    saveStore(store);
+    loadFormData();
+    updateCompletionBadges();
+}
+
+function newMonth() {
+    saveAllData();
+    var store = getStore();
+    // Calculate next month after the currently selected one
+    var parts = store.meta.currentMonth.split("-");
+    var year = parseInt(parts[0]);
+    var month = parseInt(parts[1]);
+    month++;
+    if (month > 12) { month = 1; year++; }
+    var newM = year + "-" + String(month).padStart(2, "0");
+    if (!store.months[newM]) store.months[newM] = {};
+    store.meta.currentMonth = newM;
+    saveStore(store);
+    populateMonthSelect();
+    renderAllWeeks();
+    loadFormData();
+    updateCompletionBadges();
+    showWeek(1);
+    // Show specific feedback
+    var status = document.getElementById("saveStatus");
+    status.textContent = "\u2728 " + formatMonth(newM) + " cr\u00e9\u00e9 !";
+    status.classList.add("show");
+    setTimeout(function(){ status.classList.remove("show"); status.textContent = "\u2713 Sauvegard\u00e9 !"; }, 2500);
+}
+
+function populateMonthSelect() {
+    var store = getStore();
+    var sel = document.getElementById("monthSelect");
+    var current = store.meta.currentMonth;
+    // Ensure current month exists
+    if (!store.months[current]) store.months[current] = {};
+    saveStore(store);
+
+    var allMonths = Object.keys(store.months).sort().reverse();
+    if (allMonths.indexOf(current) === -1) allMonths.unshift(current);
+    allMonths.sort().reverse();
+
+    sel.innerHTML = "";
+    allMonths.forEach(function(m) {
+        var opt = document.createElement("option");
+        opt.value = m; opt.textContent = formatMonth(m);
+        if (m === current) opt.selected = true;
+        sel.appendChild(opt);
+    });
+}
+
+function updateQuote() {
+    var idx = (currentWeek - 1) % QUOTES.length;
+    var el = document.getElementById("quoteBox");
+    if (el) el.textContent = QUOTES[idx];
+}
+
+/* ============================== COMPLETION BADGES ============================== */
+function updateCompletionBadges() {
+    var store = getStore();
+    var md = getMonthData(store, store.meta.currentMonth);
+    var btns = document.querySelectorAll(".week-btn");
+
+    for (var w = 1; w <= 4; w++) {
+        var filled = 0;
+        ["A","B"].forEach(function(p) {
+            if (md[p + "_s" + w + "_meteo"] && md[p + "_s" + w + "_meteo"] !== "5") filled++;
+            if (md[p + "_s" + w + "_proche"]) filled++;
+        });
+        var badge = btns[w-1].querySelector(".week-badge");
+        if (filled >= 2) {
+            if (!badge) {
+                badge = document.createElement("span");
+                badge.className = "week-badge";
+                badge.textContent = "✓";
+                btns[w-1].appendChild(badge);
+                btns[w-1].style.position = "relative";
+            }
+        } else if (badge) { badge.remove(); }
+    }
+}
+
+/* ============================== BILAN ============================== */
+function calculerBilan() {
+    var store = getStore();
+    var md = getMonthData(store, store.meta.currentMonth);
+
+    // Météo & Désir averages per partner
+    ["A","B"].forEach(function(p) {
+        var meteos = [], desirs = [];
+        for (var i = 1; i <= 4; i++) {
+            var mv = md[p + "_s" + i + "_meteo"];
+            var dv = md[p + "_s" + i + "_desir"];
+            if (mv !== undefined) meteos.push(parseInt(mv));
+            if (dv !== undefined) desirs.push(parseInt(dv));
+        }
+        var avgEl = document.getElementById("bilan_meteo_score_" + p);
+        var emojiEl = document.getElementById("bilan_meteo_emoji_" + p);
+        var labelEl = document.getElementById("bilan_meteo_label_" + p);
+
+        if (meteos.length > 0) {
+            var avg = meteos.reduce(function(a,b){return a+b;},0) / meteos.length;
+            avg = Math.round(avg*10)/10;
+            avgEl.textContent = avg + "/10";
+            if (avg >= 8) { emojiEl.textContent = "☀️"; labelEl.textContent = "Radieux !"; }
+            else if (avg >= 6) { emojiEl.textContent = "🌤️"; labelEl.textContent = "Beau temps"; }
+            else if (avg >= 4) { emojiEl.textContent = "⛅"; labelEl.textContent = "Variable"; }
+            else { emojiEl.textContent = "☁️"; labelEl.textContent = "Nuageux"; }
+        } else {
+            avgEl.textContent = "--/10"; emojiEl.textContent = "🌤️"; labelEl.textContent = "Pas de données";
+        }
+    });
+
+    // Charts
+    renderMeteoChart(md);
+    renderDesirChart(md);
+    renderRadarChart(md);
+    renderEmotionBars(md);
+}
+
+function renderMeteoChart(md) {
+    var ctx = document.getElementById("meteoChart").getContext("2d");
+    if (meteoChartObj) meteoChartObj.destroy();
+    var dataA = [], dataB = [];
+    for (var i = 1; i <= 4; i++) {
+        var a = md["A_s" + i + "_meteo"]; dataA.push(a !== undefined ? parseInt(a) : null);
+        var b = md["B_s" + i + "_meteo"]; dataB.push(b !== undefined ? parseInt(b) : null);
+    }
+    meteoChartObj = new Chart(ctx, {
+        type:"line", data:{
+            labels:["Sem. 1","Sem. 2","Sem. 3","Sem. 4"],
+            datasets:[
+                {label:"❤️ A - Météo",data:dataA,borderColor:"#E91E63",backgroundColor:"rgba(233,30,99,0.1)",borderWidth:3,fill:true,tension:0.3,pointRadius:6,spanGaps:true,pointBackgroundColor:"#E91E63",pointBorderColor:"#fff",pointBorderWidth:2},
+                {label:"💙 B - Météo",data:dataB,borderColor:"#2196F3",backgroundColor:"rgba(33,150,243,0.1)",borderWidth:3,fill:true,tension:0.3,pointRadius:6,spanGaps:true,pointBackgroundColor:"#2196F3",pointBorderColor:"#fff",pointBorderWidth:2}
+            ]
+        }, options:{responsive:true,scales:{y:{min:0,max:10,ticks:{stepSize:2}}},plugins:{title:{display:true,text:"Évolution de la météo intime",font:{size:15,family:"Playfair Display"}}}}
+    });
+}
+
+function renderDesirChart(md) {
+    var ctx = document.getElementById("desirChart").getContext("2d");
+    if (desirChartObj) desirChartObj.destroy();
+    var dataA = [], dataB = [];
+    for (var i = 1; i <= 4; i++) {
+        var a = md["A_s" + i + "_desir"]; dataA.push(a !== undefined ? parseInt(a) : null);
+        var b = md["B_s" + i + "_desir"]; dataB.push(b !== undefined ? parseInt(b) : null);
+    }
+    desirChartObj = new Chart(ctx, {
+        type:"line", data:{
+            labels:["Sem. 1","Sem. 2","Sem. 3","Sem. 4"],
+            datasets:[
+                {label:"❤️ A - Désir",data:dataA,borderColor:"#E91E63",backgroundColor:"rgba(233,30,99,0.1)",borderWidth:3,fill:false,tension:0.3,pointRadius:6,spanGaps:true,borderDash:[5,5],pointBackgroundColor:"#E91E63",pointBorderColor:"#fff",pointBorderWidth:2},
+                {label:"💙 B - Désir",data:dataB,borderColor:"#2196F3",backgroundColor:"rgba(33,150,243,0.1)",borderWidth:3,fill:false,tension:0.3,pointRadius:6,spanGaps:true,borderDash:[5,5],pointBackgroundColor:"#2196F3",pointBorderColor:"#fff",pointBorderWidth:2}
+            ]
+        }, options:{responsive:true,scales:{y:{min:0,max:10,ticks:{stepSize:2}}},plugins:{title:{display:true,text:"Évolution du niveau de désir",font:{size:15,family:"Playfair Display"}}}}
+    });
+}
+
+function renderRadarChart(md) {
+    var ctx = document.getElementById("radarChart").getContext("2d");
+    if (radarChartObj) radarChartObj.destroy();
+    var labelsArr = [], dataA = [], dataB = [];
+    EMOTIONS.forEach(function(em) {
+        labelsArr.push(em.label);
+        var cA = 0, cB = 0;
+        for (var s = 1; s <= 4; s++) {
+            if (md["A_s" + s + "_" + em.id]) cA++;
+            if (md["B_s" + s + "_" + em.id]) cB++;
+        }
+        dataA.push(cA); dataB.push(cB);
+    });
+    radarChartObj = new Chart(ctx, {
+        type:"radar", data:{
+            labels:labelsArr,
+            datasets:[
+                {label:"❤️ Partenaire A",data:dataA,borderColor:"#E91E63",backgroundColor:"rgba(233,30,99,0.15)",borderWidth:2,pointRadius:4,pointBackgroundColor:"#E91E63"},
+                {label:"💙 Partenaire B",data:dataB,borderColor:"#2196F3",backgroundColor:"rgba(33,150,243,0.15)",borderWidth:2,pointRadius:4,pointBackgroundColor:"#2196F3"}
+            ]
+        }, options:{responsive:true,scales:{r:{min:0,max:4,ticks:{stepSize:1}}},plugins:{title:{display:true,text:"Profil émotionnel du mois",font:{size:15,family:"Playfair Display"}}}}
+    });
+}
+
+function renderEmotionBars(md) {
+    var html = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">';
+    html += '<div><div style="text-align:center;font-weight:600;margin-bottom:8px;">❤️ Partenaire A</div>';
+    EMOTIONS.forEach(function(em) {
+        var c = 0; for (var s=1;s<=4;s++){ if(md["A_s"+s+"_"+em.id]) c++; }
+        var pct = (c/4)*100;
+        html += '<div class="emotion-bar"><div class="name">'+em.label+'</div><div class="bar"><div class="bar-fill" style="width:'+pct+'%;background:'+em.color+';">'+(pct>0?c+"/4":"")+'</div></div></div>';
+    });
+    html += '</div><div><div style="text-align:center;font-weight:600;margin-bottom:8px;">💙 Partenaire B</div>';
+    EMOTIONS.forEach(function(em) {
+        var c = 0; for (var s=1;s<=4;s++){ if(md["B_s"+s+"_"+em.id]) c++; }
+        var pct = (c/4)*100;
+        html += '<div class="emotion-bar"><div class="name">'+em.label+'</div><div class="bar"><div class="bar-fill" style="width:'+pct+'%;background:'+em.color+';">'+(pct>0?c+"/4":"")+'</div></div></div>';
+    });
+    html += '</div></div>';
+    document.getElementById("bilan_emotions_resume").innerHTML = html;
+}
+
+/* ============================== DARK MODE ============================== */
+function toggleDarkMode() {
+    var store = getStore();
+    store.meta.darkMode = !store.meta.darkMode;
+    saveStore(store);
+    applyDarkMode(store.meta.darkMode);
+}
+function applyDarkMode(on) {
+    document.body.classList.toggle("dark-mode", on);
+    document.getElementById("darkModeBtn").textContent = on ? "☀️" : "🌙";
+}
+
+/* ============================== STREAK ============================== */
+function updateStreak() {
+    var store = getStore();
+    var md = getMonthData(store, store.meta.currentMonth);
+    var now = new Date();
+    var weekKey = now.getFullYear() + "-W" + getWeekNumber(now);
+    
+    // Check which weeks in current month have completed check-ins
+    var completedWeeks = [];
+    for (var w = 1; w <= 4; w++) {
+        var hasData = false;
+        ["A","B"].forEach(function(p) {
+            var meteo = md[p + "_s" + w + "_meteo"];
+            var proche = md[p + "_s" + w + "_proche"];
+            if ((meteo && meteo !== "5") || proche) hasData = true;
+        });
+        if (hasData) completedWeeks.push(w);
+    }
+    
+    // Update streak only when a check-in is actually completed
+    if (completedWeeks.length > 0) {
+        var lastCompletedWeek = Math.max.apply(null, completedWeeks);
+        var currentWeek = getWeekNumber(now);
+        var monthWeek = Math.ceil(now.getDate() / 7);
+        
+        // If we just completed this week's check-in
+        if (lastCompletedWeek === monthWeek && store.meta.streakLastWeek !== weekKey) {
+            var lastDate = parseWeekKey(store.meta.streakLastWeek);
+            var diff = lastDate ? Math.round((now - lastDate)/(1000*60*60*24)) : 999;
+            
+            // If last completion was within 10 days, increment streak
+            if (diff <= 10 && diff > 0) {
+                store.meta.streak = (store.meta.streak || 0) + 1;
+            } else if (diff > 10) {
+                store.meta.streak = 1; // Reset if gap too large
+            } else if (!lastDate) {
+                store.meta.streak = 1; // First week ever
+            }
+            
+            store.meta.streakLastWeek = weekKey;
+            saveStore(store);
+        }
+    }
+    
+    // displayStreak(); // SUPPRIMÉ - badge streak retiré
+}
+
+// function displayStreak() {
+//     var store = getStore();
+//     document.getElementById("streakBadge").textContent = "\uD83D\uDD25 " + (store.meta.streak || 0) + " sem.";
+// }
+function getWeekNumber(d) {
+    var onejan = new Date(d.getFullYear(),0,1);
+    return Math.ceil(((d - onejan)/86400000 + onejan.getDay()+1)/7);
+}
+function parseWeekKey(wk) {
+    if (!wk) return null;
+    var parts = wk.split("-W");
+    if (parts.length !== 2) return null;
+    var d = new Date(parseInt(parts[0]),0,1);
+    d.setDate(d.getDate() + (parseInt(parts[1])-1)*7);
+    return d;
+}
+
+/* ============================== CELEBRATION ============================== */
+function checkCelebration() {
+    var store = getStore();
+    var md = getMonthData(store, store.meta.currentMonth);
+    var completed = 0;
+    for (var w = 1; w <= 4; w++) {
+        var hasA = md["A_s" + w + "_proche"] || (md["A_s" + w + "_meteo"] && md["A_s" + w + "_meteo"] !== "5");
+        var hasB = md["B_s" + w + "_proche"] || (md["B_s" + w + "_meteo"] && md["B_s" + w + "_meteo"] !== "5");
+        if (hasA || hasB) completed++;
+    }
+    var celebKey = store.meta.currentMonth + "_" + completed;
+    if (!store.meta.celebShown) store.meta.celebShown = {};
+
+    if (completed === 4 && !store.meta.celebShown[celebKey]) {
+        store.meta.celebShown[celebKey] = true;
+        saveStore(store);
+        showCelebration("\uD83C\uDF89", "Mois complet !", "Vous avez rempli les 4 semaines de check-in. Félicitations pour votre engagement envers votre couple !");
+    } else if (completed === 2 && !store.meta.celebShown[celebKey]) {
+        store.meta.celebShown[celebKey] = true;
+        saveStore(store);
+        showCelebration("\uD83D\uDCAA", "Mi-parcours !", "2 semaines complétées ! Continuez ce beau rituel ensemble.");
+    }
+}
+function showCelebration(emoji, title, text) {
+    document.getElementById("celebEmoji").textContent = emoji;
+    document.getElementById("celebTitle").textContent = title;
+    document.getElementById("celebText").textContent = text;
+    document.getElementById("celebrationOverlay").classList.add("show");
+    showConfetti();
+}
+function closeCelebration() { document.getElementById("celebrationOverlay").classList.remove("show"); }
+
+/* ============================== CONFETTI ============================== */
+function showConfetti() {
+    var container = document.getElementById("confettiContainer");
+    container.innerHTML = "";
+    var colors = ["#D4AF37","#E21D1B","#4CAF50","#2196F3","#E91E63","#FF9800","#9C27B0"];
+    for (var i = 0; i < 50; i++) {
+        var piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random()*100 + "%";
+        piece.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+        piece.style.animationDelay = (Math.random()*2) + "s";
+        piece.style.animationDuration = (2 + Math.random()*2) + "s";
+        var shapes = ["50%","0","4px"];
+        piece.style.borderRadius = shapes[Math.floor(Math.random()*shapes.length)];
+        piece.style.width = (6 + Math.random()*8) + "px";
+        piece.style.height = (6 + Math.random()*8) + "px";
+        container.appendChild(piece);
+    }
+    setTimeout(function(){ container.innerHTML = ""; }, 5000);
+}
+
+/* ============================== PDF EXPORT ============================== */
+function exportPDF() {
+    var jsPDF = window.jspdf.jsPDF;
+    var doc = new jsPDF();
+    var store = getStore();
+    var month = store.meta.currentMonth;
+    var md = getMonthData(store, month);
+    var y = 20;
+    var margin = 20;
+    var pageW = 170;
+
+    doc.setFont("helvetica","bold"); doc.setFontSize(18);
+    doc.setTextColor(212,175,55);
+    doc.text("Check-in Erotique - " + formatMonth(month), margin, y); y += 12;
+    doc.setTextColor(0,0,0);
+
+    ["A","B"].forEach(function(p) {
+        doc.setFontSize(14); doc.setFont("helvetica","bold");
+        doc.setTextColor(p==="A"?233:33, p==="A"?30:150, p==="A"?99:243);
+        doc.text((p==="A"?"Partenaire A":"Partenaire B"), margin, y); y += 8;
+        doc.setTextColor(0,0,0); doc.setFontSize(10); doc.setFont("helvetica","normal");
+
+        for (var w = 1; w <= 4; w++) {
+            if (y > 260) { doc.addPage(); y = 20; }
+            doc.setFont("helvetica","bold"); doc.setFontSize(11);
+            doc.text("Semaine " + w, margin, y); y += 6;
+            doc.setFont("helvetica","normal"); doc.setFontSize(9);
+            var meteo = md[p+"_s"+w+"_meteo"] || "-";
+            var desir = md[p+"_s"+w+"_desir"] || "-";
+            doc.text("Meteo: " + meteo + "/10  |  Desir: " + desir + "/10", margin, y); y += 5;
+
+            var textFields = ["proche","manque","besoin","proposer","appreciation","engagement"];
+            var textLabels = ["Moment proche","Manque de connexion","Besoin","Proposition","Appreciation","Engagement"];
+            textFields.forEach(function(f, idx) {
+                var val = md[p+"_s"+w+"_"+f];
+                if (val) {
+                    if (y > 270) { doc.addPage(); y = 20; }
+                    doc.setFont("helvetica","bold");
+                    doc.text(textLabels[idx] + ":", margin, y); y += 4;
+                    doc.setFont("helvetica","normal");
+                    var lines = doc.splitTextToSize(val, pageW);
+                    doc.text(lines, margin, y); y += lines.length * 4 + 2;
+                }
+            });
+            y += 4;
+        }
+        y += 6;
+    });
+
+    // Bilan texts
+    if (y > 240) { doc.addPage(); y = 20; }
+    doc.setFont("helvetica","bold"); doc.setFontSize(14);
+    doc.setTextColor(212,175,55);
+    doc.text("Bilan du mois", margin, y); y += 8;
+    doc.setTextColor(0,0,0); doc.setFontSize(9); doc.setFont("helvetica","normal");
+
+    var bilanFields = ["bilan_ameliore","bilan_difficile","bilan_conscience","bilan_objectifs","bilan_apport"];
+    var bilanLabels = ["Ameliorations","Difficultes","Prises de conscience","Objectifs","Apport des check-ins"];
+    bilanFields.forEach(function(f,idx) {
+        var val = md[f];
+        if (val) {
+            if (y > 270) { doc.addPage(); y = 20; }
+            doc.setFont("helvetica","bold");
+            doc.text(bilanLabels[idx] + ":", margin, y); y += 4;
+            doc.setFont("helvetica","normal");
+            var lines = doc.splitTextToSize(val, pageW);
+            doc.text(lines, margin, y); y += lines.length * 4 + 3;
+        }
+    });
+
+    // Footer
+    var pageCount = doc.internal.getNumberOfPages();
+    for (var p = 1; p <= pageCount; p++) {
+        doc.setPage(p);
+        doc.setFontSize(8); doc.setTextColor(150,150,150);
+        doc.text("Lidy Williams Coaching - www.lidywilliams-coaching.com", margin, 290);
+        doc.text("Page " + p + "/" + pageCount, 175, 290);
+    }
+
+    doc.save("checkin-erotique-" + month + ".pdf");
+}
+
+/* ============================== CALENDAR .ICS ============================== */
+function exportCalendar() {
+    var now = new Date();
+    var next = new Date(now);
+    next.setDate(next.getDate() + (7 - next.getDay()) % 7 || 7); // Next Sunday
+    next.setHours(20, 0, 0, 0);
+    var end = new Date(next); end.setHours(21, 0, 0, 0);
+
+    function pad(n) { return String(n).padStart(2,"0"); }
+    function icsDate(d) { return d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00"; }
+
+    var ics = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//LidyWilliamsCoaching//FR\r\nBEGIN:VEVENT\r\n";
+    ics += "DTSTART:" + icsDate(next) + "\r\n";
+    ics += "DTEND:" + icsDate(end) + "\r\n";
+    ics += "RRULE:FREQ=WEEKLY;BYDAY=SU\r\n";
+    ics += "SUMMARY:Check-in erotique hebdomadaire\r\n";
+    ics += "DESCRIPTION:Votre rituel de couple - Lidy Williams Coaching\r\n";
+    ics += "END:VEVENT\r\nEND:VCALENDAR";
+
+    var blob = new Blob([ics], {type:"text/calendar"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "checkin-erotique-rappel.ics";
+    a.click(); URL.revokeObjectURL(url);
+}
+
+/* ============================== RESET ============================== */
+function showResetModal() { document.getElementById("resetModal").classList.add("show"); }
+function closeResetModal() { document.getElementById("resetModal").classList.remove("show"); }
+function confirmReset() {
+    var store = getStore();
+    store.months[store.meta.currentMonth] = {};
+    store.meta.celebShown = {};
+    saveStore(store);
+    closeResetModal();
+    loadFormData();
+    updateCompletionBadges();
+    showWeek(1);
+    var status = document.getElementById("saveStatus");
+    status.textContent = "Données réinitialisées !";
+    status.classList.add("show");
+    setTimeout(function(){ status.classList.remove("show"); status.textContent = "\u2713 Sauvegardé !"; }, 2500);
+}
+
+/* ============================== AUTO-SAVE ============================== */
+var saveTimeout;
+document.addEventListener("input", function(e) {
+    if (e.target.hasAttribute("data-save")) {
+        clearTimeout(saveTimeout);
+        saveTimeout = setTimeout(function(){ saveAllData(); }, 1000);
+    }
+});
+document.addEventListener("change", function(e) {
+    if (e.target.hasAttribute("data-save")) { saveAllData(); }
+});
+
+/* ============================== DISCLAIMERS ============================== */
+function toggleDisclaimer(header) {
+    var item = header.parentElement;
+    item.classList.toggle("open");
+}
+
+/* ============================== INIT ============================== */
+document.addEventListener("DOMContentLoaded", function() {
+    migrateV1();
+    var store = getStore();
+    // Ensure current month exists
+    if (!store.months[store.meta.currentMonth]) {
+        store.meta.currentMonth = getCurrentMonth();
+        store.months[store.meta.currentMonth] = {};
+        saveStore(store);
+    }
+    applyDarkMode(store.meta.darkMode);
+    renderAllWeeks();
+    populateMonthSelect();
+
+    // Set partner toggle
+    document.getElementById("partnerABtn").classList.toggle("active", store.meta.partner === "A");
+    document.getElementById("partnerBBtn").classList.toggle("active", store.meta.partner === "B");
+
+    loadFormData();
+    updateCompletionBadges();
+    updateQuote();
+    // displayStreak(); // SUPPRIMÉ - badge streak retiré
+});
+</script>
+
+</body>
+</html>
